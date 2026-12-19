@@ -4,7 +4,7 @@ A public, reproducible census of what Zcash wallets can actually do after
 NU8: migrate shielded funds between pools, restore seeds created in other
 wallets, and export viewing keys / transaction history for bookkeeping.
 
-**Status: sample published 2026-12-19 (3 wallets).** This repository is the
+**Status: sample published 2026-12-19, deepened same day to 6 wallets.** This repository is the
 proof-of-work artifact for a planned Zcash Community Grants pilot
 ($3,600, 3 milestones, no startup funding). The full census targets
 12–18 wallets. Nothing here is a ranking or a safety verdict on any team:
@@ -20,7 +20,7 @@ recovery support is shipping weekly, and users answering "how do I move
 my Sapling funds?" or "can I restore this seed elsewhere?" have no
 comparable, dated, public record to consult.
 
-## Sample findings (2026-12-19, 3 wallets)
+## Sample findings (2026-12-19, 6 wallets)
 
 - **Sapling → Ironwood is the gap.** Zkool ships shielded note migration
   between pools; Zodl's private Sapling→Ironwood tool is still
@@ -38,6 +38,19 @@ comparable, dated, public record to consult.
   file, no txid/memo) or undocumented (Zkool, Zingo).
 - **YWallet is a seed source, not a destination**: it stopped Zcash
   support at Ironwood (v1.15.3, Jun 2026) and directs users to Zkool.
+- **Autoshielding closes the Sapling gap where it exists.** Cake Wallet
+  autoshields Sapling (and transparent) funds into Ironwood and migrates
+  Orchard automatically in denominations — no opt-out, pauses when the
+  app is closed. Bonsai is entirely unannounced there: NU8-ready is not
+  Bonsai-ready.
+- **Browser-extension Bonsai is announced but qualified.** Noir Wallet
+  shipped Quantum-Safe send/receive + Legacy/Shield → Quantum-Safe moves
+  before NU8, but "where available" is unspecified and no guided
+  shielded→shielded migration is documented.
+- **Hardware is Ironwood-only.** Ledger signs Ironwood natively
+  (desktop, opt-in) and is NU8-ready, but Sapling/Orchard are permanently
+  out of scope, Bonsai is absent, and the legacy Zondax Sapling app was
+  removed 5 Nov 2026 — past its own recovery deadline.
 
 Full write-up: [SAMPLE-FINDINGS.md](SAMPLE-FINDINGS.md).
 Per-wallet evidence tables: [evidence/](evidence/).

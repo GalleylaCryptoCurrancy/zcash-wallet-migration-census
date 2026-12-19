@@ -1,4 +1,4 @@
-# Sample findings — 3 wallets, checked 2026-12-19
+# Sample findings — 6 wallets, checked 2026-12-19
 
 Sample rows are documentation/release-based (primary sources, see
 `evidence/`); install-level verification with unfunded test seeds is
@@ -6,9 +6,12 @@ Milestone 1–2 work in the planned pilot. Unverified = `unknown`.
 
 Wallets chosen for relevance to post-NU8 migration/recovery:
 **Zodl** (flagship mobile), **Zkool** (successor to YWallet, broadest
-recovery surface), **Zingo** (mobile+desktop, independent stack).
-YWallet itself is recorded as a legacy seed source: it ended Zcash
-support at Ironwood (v1.15.3, Jun 2026) and directs users to Zkool.
+recovery surface), **Zingo** (mobile+desktop, independent stack),
+**Noir Wallet** (only shielded browser extension in the sample, early
+Bonsai announcer), **Cake Wallet** (serious multi-coin wallet with
+autoshielding), **Ledger** (main hardware path). YWallet itself is
+recorded as a legacy seed source: it ended Zcash support at Ironwood
+(v1.15.3, Jun 2026) and directs users to Zkool.
 
 ## What differs
 
@@ -21,6 +24,18 @@ support at Ironwood (v1.15.3, Jun 2026) and directs users to Zkool.
 | UFVK export | Yes (3.15+), import view-only (3.18+) | Yes, strongest tooling | Yes, behind device auth |
 | CSV history | Previous-year tax file, no txid/memo | Not documented natively | Not found in app |
 | Shielded by default | Yes | No (user picks pool) | Yes (Ironwood) |
+
+Second sample round (same day, same schema):
+
+| Question | Noir Wallet 2.2.1 | Cake Wallet 6.7.0 | Ledger (app 3.12.0) |
+|---|---|---|---|
+| Sapling → Ironwood (private) | Unknown; announced path exits to public Quantum-Safe | Yes, via autoshielding | No shielded path; official path was public unshield (deadline 5 Nov 2026, passed) |
+| Orchard → Ironwood | Unknown; no guided tool documented | Yes, automatic denominated, no opt-out | Not in Ledger Wallet; companion unknown |
+| Bonsai/PQ own balance | Announced send/receive "where available"; availability/spend unknown | Unknown, unannounced | None, unannounced |
+| Seed restore breadth | 12/24-word import; 12-word import does not select Zcash by default | BIP39 12-word default, multi-coin groups; Zashi restore conflict in own docs | 24-word device seed; seed-into-software forbidden by Ledger |
+| UFVK export | Yes | Yes (+ view-only import) | Internal only; user export undocumented |
+| CSV history | Not documented | Yes native (txid/fee/status) | Desktop yes; shielded coverage unknown |
+| Shielded by default | Partial (manual shielding) | Yes mandatory (dust exception) | No (transparent default, private opt-in) |
 
 ## Recovery gaps found in the sample
 
@@ -40,6 +55,17 @@ support at Ironwood (v1.15.3, Jun 2026) and directs users to Zkool.
 4. **Version floors are a safety field.** Zkool <6.40 is rejected by
    the network post-NU8; store builds may lag GitHub releases. Census
    rows must carry version + channel, not just wallet name.
+5. **NU8-ready ≠ Bonsai-ready, and announced ≠ available.** Cake and
+   Ledger are NU8-ready with Bonsai absent/unannounced; Noir announced
+   Quantum-Safe before NU8 but primary sources do not confirm mainnet
+   availability per channel or spending an own Quantum-Safe balance.
+6. **Legacy tails have deadlines.** Ledger's Sapling path ran through
+   the Zondax app (non-standard derivation), removed 5 Nov 2026; past
+   that deadline Ledger itself says recovery is "not guaranteed".
+   Hardware Ironwood support does not rescue legacy Sapling balances.
+7. **Autoshielding is a design answer to the Sapling gap** (Cake), but
+   it removes user control (no opt-out, pauses when closed) and its
+   Sapling pacing/thresholds are undocumented.
 
 ## What the full census adds
 
